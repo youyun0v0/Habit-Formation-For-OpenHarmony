@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Habit RPG"
+    },
+    {
+      "name": "module_desc",
+      "value": "Daily habit RPG tracker"
+    },
+    {
+      "name": "entryability_desc",
+      "value": "Main ability"
+    }
+  ]
+}

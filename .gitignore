@@ -1,0 +1,42 @@
+# DevEco / HarmonyOS local state
+.idea/
+.hvigor/
+local.properties
+*.iml
+entry/.preview/
+
+# Build outputs and generated artifacts
+build/
+entry/build/
+**/build/
+*.hap
+*.hsp
+*.har
+*.app
+*.map
+
+# Signing materials and local certificates
+*.p12
+*.p7b
+*.cer
+*.csr
+*.pem
+*.key
+*.keystore
+signingConfigs/
+cert/
+certs/
+
+# Local backups and temporary files
+.migration-backup-*/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+
+# Codex / workspace-only files if copied into the project
+.agents/
+.codex/
+outputs/
+work/

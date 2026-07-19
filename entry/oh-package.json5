@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "0.1.0",
+  "description": "Habit RPG entry module.",
+  "main": "",
+  "author": "Codex",
+  "license": "MIT",
+  "dependencies": {}
+}

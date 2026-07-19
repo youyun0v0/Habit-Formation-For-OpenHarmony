@@ -1,0 +1,10 @@
+{
+  "modelVersion": "6.1.1",
+  "name": "habit-rpg",
+  "version": "0.1.0",
+  "description": "HarmonyOS habit RPG app for daily self-discipline tracking.",
+  "main": "",
+  "author": "Codex",
+  "license": "MIT",
+  "dependencies": {}
+}
