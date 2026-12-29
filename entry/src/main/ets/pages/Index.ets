@@ -30,6 +30,7 @@ struct Index {
   @State private selectedTab: string = 'today';
   @State private redeemYuan: string = '';
   @State private syncText: string = '读取中';
+  @State private isLoading: boolean = true;
   @State private saveEffectVisible: boolean = false;
   private saveChain: Promise<void> = Promise.resolve();
 
@@ -39,8 +40,12 @@ struct Index {
 
   async loadState(): Promise<void> {
     const context = getContext(this) as common.UIAbilityContext;
-    this.appState = ensureTodayState(await LocalStore.load(context));
-    this.syncText = '已读取本地数据';
+    try {
+      this.appState = ensureTodayState(await LocalStore.load(context));
+      this.syncText = '已读取本地数据';
+    } finally {
+      this.isLoading = false;
+    }
   }
 
   async persist(state: AppState, withFeedback: boolean = false): Promise<void> {
@@ -718,6 +723,7 @@ struct Index {
 
       this.TabBar()
     }
+    .enabled(!this.isLoading)
     .width('100%')
     .height('100%')
     .backgroundColor('#EEF3F7')

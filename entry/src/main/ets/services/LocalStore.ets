@@ -10,7 +10,7 @@ const STATE_FILE = 'habit_rpg_state.json';
 
 export class LocalStore {
   static async load(context: common.UIAbilityContext): Promise<AppState> {
-    const fileState = LocalStore.loadFromFile(context);
+    const fileState: AppState | undefined = await LocalStore.loadFromFile(context);
     if (fileState) {
       return ensureTodayState(fileState);
     }
@@ -41,9 +41,9 @@ export class LocalStore {
     return `${context.filesDir}/${STATE_FILE}`;
   }
 
-  private static loadFromFile(context: common.UIAbilityContext): AppState | undefined {
+  private static async loadFromFile(context: common.UIAbilityContext): Promise<AppState | undefined> {
     try {
-      const raw = fileIo.readTextSync(LocalStore.statePath(context));
+      const raw: string = await fileIo.readText(LocalStore.statePath(context));
       if (raw.length > 0) {
         return JSON.parse(raw) as AppState;
       }
